@@ -515,6 +515,21 @@ kbd {
   }
 }
 
+/* Smallest phones: three round buttons would squeeze the main action, so it gets its own row. */
+@media (max-width: 379px) {
+  .actions {
+    flex-wrap: wrap;
+  }
+
+  .actions__primary {
+    flex-basis: 100%;
+  }
+
+  .actions > :not(.actions__primary) {
+    flex: 1;
+  }
+}
+
 /* ---------- Motion ---------- */
 @keyframes reveal {
   from {
