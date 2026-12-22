@@ -1,4 +1,3 @@
-// Turns each kind of content into the string encoded in the QR code, and validates the forms.
 
 export const QR_CONTENT_KINDS: readonly QrContentKind[] = ['url', 'text', 'wifi', 'contact']
 
@@ -11,7 +10,6 @@ export function createEmptyDrafts(): QrContentDrafts {
   }
 }
 
-/** Adds `https://` when the user typed a bare domain such as `supranet.com.br`. */
 export function normalizeUrl(input: string): string {
   const url = input.trim()
   if (!url) return ''
@@ -30,12 +28,11 @@ function isHttpUrl(input: string): boolean {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-/** Wi-Fi QR escaping (ZXing "WIFI:" format): backslash-escape \ ; , : " */
+// "WIFI:" format (ZXing): backslash-escape \ ; , : "
 function escapeWifi(value: string): string {
   return value.replace(/([\\;,:"])/g, '\\$1')
 }
 
-/** vCard 3.0 text escaping. */
 function escapeVCard(value: string): string {
   return value.trim().replace(/\\/g, '\\\\').replace(/([;,])/g, '\\$1').replace(/\r?\n/g, '\\n')
 }
@@ -90,7 +87,6 @@ export function validateQrContent(content: QrContent): QrContentErrors {
   return errors
 }
 
-/** One-line human summary, used by the history list. */
 export function describeQrContent(content: QrContent): string {
   switch (content.kind) {
     case 'url':
@@ -104,7 +100,6 @@ export function describeQrContent(content: QrContent): string {
   }
 }
 
-/** Guess the best form for a raw string (e.g. one received in a shared link). */
 export function contentFromData(data: string): QrContent {
   return isHttpUrl(data.trim()) ? { kind: 'url', url: data.trim() } : { kind: 'text', text: data }
 }
@@ -117,7 +112,6 @@ function stringFields(value: Record<string, unknown>, fields: readonly string[])
   return fields.every(field => typeof value[field] === 'string')
 }
 
-/** Runtime guard for content read back from localStorage. */
 export function isQrContent(value: unknown): value is QrContent {
   if (!isRecord(value)) return false
   switch (value.kind) {

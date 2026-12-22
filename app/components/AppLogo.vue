@@ -1,5 +1,4 @@
 <template>
-  <!-- App-icon style mark: accent tile, three finder patterns and one module. -->
   <span class="logo" aria-hidden="true">
     <svg width="18" height="18" viewBox="0 0 22 22">
       <g fill="none" stroke="currentColor" stroke-width="2.4">

@@ -1,10 +1,3 @@
-/* =====================================================================
-   QR Code Studio: clean.
-   Same structural language as Habitual Fit (heavy display titles, tracked
-   section labels, soft large-radius cards, pill controls, round icon
-   buttons, tinted chips), restated in a light, quiet palette: cool gray
-   canvas, white cards, near-black ink and a single orange accent.
-   ===================================================================== */
 :root {
   color-scheme: light;
 
@@ -25,7 +18,7 @@
   --text-muted: #4b5563;
   --text-subtle: #636a77;
 
-  /* Accent: orange. Primary actions, active states, focus. */
+  /* Accent */
   --primary: #cc4a0a;
   --primary-hover: #b33f07;
   --primary-text: #ffffff;
@@ -33,7 +26,6 @@
   --accent-soft: #fff1e8;
   --accent-text: #b83b06;
 
-  /* Ink button / dark chips */
   --ink: #0b0d12;
   --ink-text: #ffffff;
 
@@ -219,19 +211,16 @@ a {
   border: 0;
 }
 
-/* Numbers that the user compares: same widths, no jumping. */
 .mono {
   font-variant-numeric: tabular-nums;
 }
 
-/* Screen and section titles, as in Habitual Fit: heavy and tight. */
 .display {
   font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.02;
 }
 
-/* Tracked section label ("CONTEÚDO", "RECENTES"). */
 .eyebrow {
   color: var(--text-subtle);
   font-size: 12px;
@@ -277,7 +266,7 @@ a {
   }
 }
 
-/* ---------- Form controls: filled, soft, no hard borders ---------- */
+/* ---------- Form controls ---------- */
 .input {
   width: 100%;
   height: 50px;

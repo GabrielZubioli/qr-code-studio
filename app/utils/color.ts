@@ -1,4 +1,4 @@
-/** WCAG relative luminance of a 6-digit hex color (no `#`). */
+// WCAG relative luminance
 function luminance(hex: string): number {
   const channels = [0, 2, 4].map((start) => {
     const value = parseInt(hex.slice(start, start + 2), 16) / 255
@@ -15,10 +15,7 @@ export function contrastRatio(a: string, b: string): number {
 
 export type ColorWarning = 'low-contrast' | 'inverted'
 
-/**
- * Scanners need strong contrast and many expect dark modules on a light background.
- * Returns the most serious problem with a foreground/background pair, if any.
- */
+// Scanners need strong contrast, and many expect dark modules on a light background.
 export function qrColorWarning(color: string, bgcolor: string): ColorWarning | null {
   if (contrastRatio(color, bgcolor) < 3) return 'low-contrast'
   if (luminance(color) > luminance(bgcolor)) return 'inverted'

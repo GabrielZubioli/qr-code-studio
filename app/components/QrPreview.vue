@@ -191,7 +191,6 @@ function formatBytes(bytes: number): { value: string, unit: string } {
   border-radius: var(--radius-xl);
 }
 
-/* ---------- Header ---------- */
 .preview__header {
   display: flex;
   align-items: center;
@@ -251,7 +250,6 @@ function formatBytes(bytes: number): { value: string, unit: string } {
   color: var(--danger);
 }
 
-/* ---------- Tile: the code sits on a soft rounded well ---------- */
 .tile {
   position: relative;
   display: grid;
@@ -311,7 +309,6 @@ function formatBytes(bytes: number): { value: string, unit: string } {
   filter: grayscale(0.7);
 }
 
-/* ---------- Empty / error ---------- */
 .state {
   display: flex;
   flex-direction: column;
@@ -354,7 +351,6 @@ function formatBytes(bytes: number): { value: string, unit: string } {
   margin-top: 12px;
 }
 
-/* ---------- Stats: small tiles, value first ---------- */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -459,7 +455,6 @@ kbd {
   }
 }
 
-/* ---------- Tablet: code on the left, details on the right ---------- */
 @media (min-width: 640px) and (max-width: 959px) {
   .preview {
     --art: 260px;
@@ -478,7 +473,6 @@ kbd {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Narrow column: the main action gets its own row, secondary actions below. */
   .actions {
     flex-wrap: wrap;
   }
@@ -488,7 +482,6 @@ kbd {
   }
 }
 
-/* ---------- Phone ---------- */
 @media (max-width: 639px) {
   .preview {
     --art: 100%;
@@ -515,7 +508,7 @@ kbd {
   }
 }
 
-/* Smallest phones: three round buttons would squeeze the main action, so it gets its own row. */
+/* Below 380px the round buttons would squeeze the main action. */
 @media (max-width: 379px) {
   .actions {
     flex-wrap: wrap;
@@ -530,7 +523,6 @@ kbd {
   }
 }
 
-/* ---------- Motion ---------- */
 @keyframes reveal {
   from {
     opacity: 0;

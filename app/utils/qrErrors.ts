@@ -1,7 +1,6 @@
 export interface QrError {
   title: string
   message: string
-  /** Worth offering a "try again" button (transient network/service problems). */
   retryable: boolean
 }
 
@@ -19,7 +18,6 @@ interface H3ErrorBody {
   data?: Partial<QrApiErrorData>
 }
 
-/** Maps a non-2xx response from /api/qr to a message for the user. */
 export async function qrErrorFromResponse(response: Response): Promise<QrError> {
   const body = await response.json().catch(() => null) as H3ErrorBody | null
   const code = body?.data?.code

@@ -3,7 +3,6 @@ import { ContactRound, Link2, Type, Wifi } from 'lucide-vue-next'
 
 defineProps<{
   errors: QrContentErrors
-  /** Over-capacity error coming from the options validation. */
   dataError?: string
   byteLength: number
   byteLimit: number
@@ -21,7 +20,7 @@ const tabs = [
 
 const tabsId = useId()
 
-/** Arrow-key navigation between tabs (WAI-ARIA tabs pattern). */
+// Arrow keys move between tabs (WAI-ARIA tabs pattern).
 function onTabKeydown(event: KeyboardEvent) {
   const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key]
   if (!step) return
@@ -116,7 +115,6 @@ function onTabKeydown(event: KeyboardEvent) {
   gap: 20px;
 }
 
-/* Pill switch with a filled accent pill, as in the app's main switches. */
 .tabs {
   display: flex;
   gap: 2px;

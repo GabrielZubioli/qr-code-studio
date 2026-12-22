@@ -2,10 +2,8 @@ export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'qrcs:theme'
 
-/**
- * Light/dark theme. Until the user picks one, the OS preference applies (via CSS media query);
- * the choice is stored and re-applied before first paint by the inline script in nuxt.config.
- */
+// Until the user picks a theme the OS preference applies; the inline script in nuxt.config
+// re-applies a stored choice before first paint.
 export function useTheme() {
   const theme = useState<Theme | null>('theme', () => null)
 

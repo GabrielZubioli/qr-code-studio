@@ -1,4 +1,3 @@
-/** Triggers a browser download of `blob` under `fileName`. */
 export function saveBlob(blob: Blob, fileName: string) {
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
@@ -12,7 +11,7 @@ export function saveBlob(blob: Blob, fileName: string) {
   setTimeout(() => URL.revokeObjectURL(url), 30_000)
 }
 
-/** Copies text, falling back to execCommand where the Clipboard API is unavailable (plain HTTP). */
+// Clipboard API is unavailable on plain HTTP, hence the execCommand fallback.
 export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text)

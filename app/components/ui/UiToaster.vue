@@ -125,7 +125,6 @@ const icons = { success: CircleCheck, error: CircleAlert, info: Info }
 
 @media (max-width: 640px) {
   .toaster {
-    /* Top on phones: the bottom edge belongs to the thumb and to the apply bar. */
     top: calc(var(--header-height) + 8px);
     right: 16px;
     bottom: auto;

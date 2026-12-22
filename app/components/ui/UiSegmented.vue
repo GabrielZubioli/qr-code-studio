@@ -30,7 +30,6 @@ const model = defineModel<T>({ required: true })
 </template>
 
 <style scoped>
-/* Pill track with a raised active pill, as in Habitual Fit's Agenda/Rotinas switch. */
 .segmented {
   display: flex;
   gap: 2px;

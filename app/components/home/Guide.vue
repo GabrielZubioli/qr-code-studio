@@ -198,7 +198,6 @@ const questions = [
   display: none;
 }
 
-/* Round chevron button, as on the app's expandable meal cards. */
 .faq__toggle {
   flex-shrink: 0;
   display: grid;

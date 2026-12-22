@@ -68,7 +68,6 @@ const links = [
   letter-spacing: -0.02em;
 }
 
-/* Pill group, like the switches in the app. */
 .nav {
   display: flex;
   gap: 2px;

@@ -8,7 +8,6 @@ const props = defineProps<{
 
 const model = defineModel<string>({ required: true })
 
-/** Text being typed; only committed to the model when it is a valid color. */
 const draft = ref(`#${model.value}`)
 watch(model, (value) => {
   if (normalizeHexColor(draft.value) !== value) draft.value = `#${value}`

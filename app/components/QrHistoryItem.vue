@@ -101,7 +101,6 @@ const thumbnail = computed(() => buildQrProxyPath(props.item.options))
   transform: scale(0.99);
 }
 
-/* Icon tile, as in the app's list rows: here it holds the code itself. */
 .row__thumb {
   flex-shrink: 0;
   display: grid;

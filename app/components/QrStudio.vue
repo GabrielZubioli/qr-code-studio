@@ -26,8 +26,6 @@ watch(image, (value) => {
 <template>
   <section id="gerador" class="studio" aria-labelledby="studio-title">
     <div class="container">
-      <!-- One grid holds intro, controls and preview, so the single-column order can be
-           content → result → refinements, while wide screens pin the result beside the controls. -->
       <form
         id="studio-form"
         class="workspace"
@@ -87,7 +85,6 @@ watch(image, (value) => {
           <QrOutputControls v-model="design" :errors="studio.optionErrors.value" />
         </section>
 
-        <!-- Single column only: changes made below the preview are applied from here. -->
         <Transition name="bar">
           <div v-if="status === 'stale'" class="apply-bar">
             <img v-if="image" class="apply-bar__thumb" :src="image.url" alt="">
@@ -116,7 +113,6 @@ watch(image, (value) => {
 </template>
 
 <style scoped>
-/* ---------- Intro: screen title, as in the app ---------- */
 .intro {
   grid-area: intro;
   display: flex;
@@ -134,7 +130,6 @@ watch(image, (value) => {
   font-size: 17px;
 }
 
-/* ---------- Workspace ---------- */
 .workspace {
   display: grid;
   grid-template-columns: minmax(340px, 6fr) minmax(0, 5fr);
@@ -180,7 +175,6 @@ watch(image, (value) => {
   display: none;
 }
 
-/* ---------- Tablet & phone: content → result → refinements ---------- */
 @media (max-width: 959px) {
   .workspace {
     grid-template-columns: minmax(0, 1fr);
@@ -198,7 +192,6 @@ watch(image, (value) => {
     position: static;
   }
 
-  /* Floating pill, like the app's bottom bar. */
   .apply-bar {
     position: fixed;
     right: 12px;
@@ -230,7 +223,6 @@ watch(image, (value) => {
   }
 }
 
-/* Tablet: the two refinement cards side by side, not a stretched phone column. */
 @media (min-width: 720px) and (max-width: 959px) {
   .workspace {
     grid-template-columns: repeat(2, minmax(0, 1fr));

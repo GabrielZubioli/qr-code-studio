@@ -7,7 +7,7 @@ const STORAGE_MESSAGES = {
   quota: 'O armazenamento local está cheio. O histórico não pôde ser salvo.'
 } as const
 
-/** Drops anything in storage that isn't a well-formed history item (old versions, manual edits). */
+// Storage may hold old or hand-edited entries: keep only valid ones.
 function parseHistory(value: unknown): QrHistoryItem[] {
   if (!Array.isArray(value)) return []
   return value.flatMap((entry: unknown): QrHistoryItem[] => {
@@ -21,7 +21,6 @@ function parseHistory(value: unknown): QrHistoryItem[] {
 
 export const useHistoryStore = defineStore('history', () => {
   const items = ref<QrHistoryItem[]>([])
-  /** False until localStorage has been read (it only exists in the browser). */
   const loaded = ref(false)
   const toast = useToast()
 
@@ -43,7 +42,6 @@ export const useHistoryStore = defineStore('history', () => {
     loaded.value = true
   }
 
-  /** Adds a generated QR code on top. Generating the same code again moves it up instead of duplicating it. */
   function add(options: QrOptions, content: QrContent): QrHistoryItem {
     const key = qrOptionsKey(options)
     const item: QrHistoryItem = { id: createId(), createdAt: new Date().toISOString(), options, content }

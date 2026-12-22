@@ -5,7 +5,6 @@ export interface QrExample {
   colors: Pick<QrDesign, 'color' | 'bgcolor'>
 }
 
-/** One-click starting points shown while the preview is empty. */
 export const QR_EXAMPLES: readonly QrExample[] = [
   {
     id: 'site',

@@ -10,7 +10,6 @@ export function formatDateTime(iso: string): string {
   return Number.isNaN(date.getTime()) ? '' : dateFormatter.format(date)
 }
 
-/** Lowercase ASCII slug for file names: "Café & Wi-Fi!" → "cafe-wi-fi". */
 export function slugify(text: string, maxLength = 40): string {
   return text
     .normalize('NFD')
@@ -23,13 +22,12 @@ export function slugify(text: string, maxLength = 40): string {
 
 const FILE_EXTENSION: Readonly<Record<QrFormat, string>> = { png: 'png', svg: 'svg', jpeg: 'jpg', gif: 'gif' }
 
-/** e.g. `qrcode-supranet-com-br-300px.png` */
 export function qrFileName(options: QrOptions, label: string): string {
   const slug = slugify(label) || 'conteudo'
   return `qrcode-${slug}-${options.size}px.${FILE_EXTENSION[options.format]}`
 }
 
-/** Short id that works outside secure contexts too (crypto.randomUUID needs HTTPS or localhost). */
+// crypto.randomUUID needs HTTPS or localhost.
 export function createId(): string {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 }

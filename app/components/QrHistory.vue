@@ -175,7 +175,6 @@ const clearDescription = computed(() => {
   }
 }
 
-/* ---------- Motion ---------- */
 .row-enter-active,
 .row-leave-active {
   transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);

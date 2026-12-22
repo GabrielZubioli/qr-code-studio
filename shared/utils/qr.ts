@@ -35,7 +35,7 @@ export const DEFAULT_QR_DESIGN: Readonly<QrDesign> = {
 
 const HEX_COLOR = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i
 
-/** `#ABC`, `abc` or `#aabbcc` → `aabbcc`. Returns null for anything else. */
+// `#ABC`, `abc` or `#aabbcc` → `aabbcc`
 export function normalizeHexColor(input: string): string | null {
   const match = HEX_COLOR.exec(input.trim())
   if (!match?.[1]) return null
@@ -55,7 +55,6 @@ function isQrEccLevel(value: unknown): value is QrEccLevel {
   return typeof value === 'string' && (QR_ECC_LEVELS as readonly string[]).includes(value)
 }
 
-/** Accepts raw input (query string, JSON from storage, form state) and returns typed options or every problem found. */
 export function validateQrOptions(input: Record<string, unknown>): QrValidationResult {
   const issues: QrValidationIssue[] = []
 
@@ -104,7 +103,6 @@ function toSearchParams(options: QrOptions): URLSearchParams {
   })
 }
 
-/** URL of the goQR.me "create-qr-code" endpoint for these options. */
 export function buildGoQrUrl(baseUrl: string, options: QrOptions): string {
   const params = toSearchParams(options)
   // goQR.me expects `size` as WIDTHxHEIGHT. A 2-module quiet zone (works for raster and vector,
@@ -115,12 +113,10 @@ export function buildGoQrUrl(baseUrl: string, options: QrOptions): string {
   return `${baseUrl}?${params}`
 }
 
-/** Path of our own proxy endpoint for these options. Same params, validated server-side. */
 export function buildQrProxyPath(options: QrOptions): string {
   return `/api/qr?${toSearchParams(options)}`
 }
 
-/** Stable key for "same QR code" comparisons (history de-duplication, stale-preview detection). */
 export function qrOptionsKey(options: QrOptions): string {
   return toSearchParams(options).toString()
 }

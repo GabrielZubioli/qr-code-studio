@@ -1,5 +1,4 @@
 <script setup lang="ts">
-// Label + hint + error around one control. The slot receives the ids to wire up for accessibility.
 defineProps<{
   label: string
   hint?: string

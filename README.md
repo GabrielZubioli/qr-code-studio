@@ -129,7 +129,7 @@ tests/qr.test.ts            Testes unitários das regras puras
 - **A geração só conta como concluída quando a imagem decodifica de fato.** O cliente baixa o arquivo como `Blob` e chama `HTMLImageElement.decode()` antes de exibir. O mesmo blob alimenta a pré-visualização e o download, então o arquivo baixado é exatamente o exibido, sem um segundo request.
 - **Somente a requisição mais recente atualiza o estado**, então cliques rápidos nunca exibem uma imagem antiga. Object URLs antigos são revogados.
 - **Componentes só renderizam e emitem eventos.** As regras ficam em funções puras (`utils/`, `shared/utils/`), testadas sem montar o Nuxt. O fluxo fica num composable, e o estado persistente numa store Pinia.
-- **Sem bibliotecas de UI.** O CSS é próprio, com tokens em variáveis para os temas claro e escuro. Os únicos extras são `lucide-vue-next` para ícones e a fonte Inter via Fontsource, servida localmente sem CDN. O visual é clean e reaproveita a linguagem do app Habitual Fit (títulos pesados, rótulos de seção em caixa alta, cartões com cantos grandes, controles e botões em pílula, botões de ícone redondos), com paleta própria: fundo cinza-claro, cartões brancos, tinta quase preta e um único laranja como cor primária.
+- **Sem bibliotecas de UI.** O CSS é próprio, com tokens em variáveis para os temas claro e escuro. Os únicos extras são `lucide-vue-next` para ícones e a fonte Inter via Fontsource, servida localmente sem CDN. O visual é clean: fundo cinza-claro, cartões brancos, títulos pesados, controles em pílula e um único laranja como cor primária.
 - **Imagem Docker multi-stage**:
   - `deps` instala as dependências com `bun install --frozen-lockfile`;
   - `build` roda `nuxt build` com o preset `bun` do Nitro;

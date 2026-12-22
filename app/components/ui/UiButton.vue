@@ -7,7 +7,7 @@ const props = withDefaults(defineProps<{
   type?: 'button' | 'submit'
   loading?: boolean
   disabled?: boolean
-  /** Icon-only button: square shape. Requires an aria-label. */
+  /** Requires an aria-label. */
   icon?: boolean
 }>(), {
   variant: 'secondary',

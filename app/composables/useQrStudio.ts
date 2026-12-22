@@ -15,10 +15,6 @@ function cloneContent<T extends QrContent>(content: T): T {
   return { ...content }
 }
 
-/**
- * State and actions of the generator page: the content form, the design settings,
- * the current image and the history. Components only render and emit; the flow lives here.
- */
 export function useQrStudio() {
   const toast = useToast()
   const history = useHistoryStore()
@@ -27,7 +23,7 @@ export function useQrStudio() {
   const kind = ref<QrContentKind>('url')
   const drafts = ref<QrContentDrafts>(createEmptyDrafts())
   const design = ref<QrDesign>({ ...DEFAULT_QR_DESIGN })
-  /** Errors are only shown after the first attempt, not while the user is still typing. */
+  // Field errors only show up after the first attempt, not while typing.
   const attempted = ref(false)
 
   const content = computed<QrContent>(() => drafts.value[kind.value])
@@ -38,7 +34,6 @@ export function useQrStudio() {
   const contentErrors = computed<QrContentErrors>(() => (attempted.value ? validateQrContent(content.value) : {}))
   const validation = computed(() => validateQrOptions({ data: data.value, ...design.value }))
 
-  /** Errors for the design controls and the over-capacity error, which matter even before submitting. */
   const optionErrors = computed(() => {
     const errors: Partial<Record<QrOptionField, string>> = {}
     if (validation.value.ok) return errors
@@ -54,14 +49,12 @@ export function useQrStudio() {
     return item ? describeQrContent(item.content) : (qr.image.value?.options.data ?? '')
   })
 
-  /** The preview no longer matches the form. */
   const isStale = computed(() => {
     const image = qr.image.value
     if (!image) return false
     return !validation.value.ok || qrOptionsKey(validation.value.value) !== qrOptionsKey(image.options)
   })
 
-  /** Single source of truth for what the preview shows and which action is primary. */
   const status = computed<QrStudioStatus>(() => {
     if (qr.loading.value) return 'loading'
     if (qr.error.value) return 'error'
@@ -101,7 +94,6 @@ export function useQrStudio() {
     attempted.value = false
   }
 
-  /** Brings a history entry back into the form and shows it again (fetched from the API, usually from cache). */
   async function restore(item: QrHistoryItem) {
     applyToForm(item.options, item.content)
     await render(item.options, item.content, false)
@@ -116,7 +108,6 @@ export function useQrStudio() {
     toast.success('Download iniciado', fileName)
   }
 
-  /** Downloads a history entry without touching the form or the preview. */
   async function downloadFromHistory(item: QrHistoryItem) {
     try {
       const response = await fetch(buildQrProxyPath(item.options), { signal: AbortSignal.timeout(15_000) })
@@ -134,7 +125,6 @@ export function useQrStudio() {
     }
   }
 
-  /** Fills the form with a ready-made example and generates it. */
   async function loadExample(example: QrExample) {
     kind.value = example.content.kind
     drafts.value = { ...drafts.value, [example.content.kind]: cloneContent(example.content) }
@@ -160,7 +150,6 @@ export function useQrStudio() {
     toast.info('Histórico limpo')
   }
 
-  /** Client start-up: stored history and preferences, then a shared link (`/?data=…&size=…`) if present. */
   async function init(query: Record<string, unknown>) {
     history.load()
     const preferences = readDesignPreferences()

@@ -8,7 +8,7 @@ defineProps<{
 const design = defineModel<QrDesign>({ required: true })
 const paletteLabelId = useId()
 
-/** Curated pairs, all with enough contrast to scan reliably. */
+// All pairs have enough contrast to scan reliably.
 const PALETTES = [
   { name: 'Clássico', color: '111111', bgcolor: 'ffffff' },
   { name: 'Grafite', color: '27272a', bgcolor: 'f4f4f5' },
@@ -103,7 +103,6 @@ const WARNING_TEXT = {
   font-weight: 600;
 }
 
-/* Each palette is its background with one module of its ink: what the code will look like, nothing more. */
 .palettes {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));

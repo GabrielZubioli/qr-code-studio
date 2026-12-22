@@ -1,4 +1,3 @@
-/** What the user is encoding. Each kind has its own form and is turned into a plain string for the API. */
 export type QrContentKind = 'url' | 'text' | 'wifi' | 'contact'
 
 export type WifiSecurity = 'WPA' | 'WEP' | 'nopass'
@@ -32,7 +31,7 @@ export interface ContactContent {
 
 export type QrContent = UrlContent | TextContent | WifiContent | ContactContent
 
-/** One form draft per kind, so switching tabs never loses what was typed. */
+// One draft per kind, so switching tabs keeps what was typed.
 export interface QrContentDrafts {
   url: UrlContent
   text: TextContent
@@ -40,7 +39,6 @@ export interface QrContentDrafts {
   contact: ContactContent
 }
 
-/** Field name → error message, for the content form of the given kind. */
 export type QrContentErrors = Partial<Record<string, string>>
 
 export interface QrHistoryItem {

@@ -1,23 +1,18 @@
 export interface QrImage {
   options: QrOptions
   blob: Blob
-  /** Object URL of `blob`; revoked when the image is replaced. */
   url: string
 }
 
 const CLIENT_TIMEOUT_MS = 15_000
 
-/** Resolves once the browser has actually decoded the image, so a broken file never counts as success. */
 function decodeImage(url: string): Promise<void> {
   const image = new Image()
   image.src = url
   return image.decode()
 }
 
-/**
- * Fetches a QR code through /api/qr and keeps the latest one.
- * Only the most recent request can update the state, so fast repeated clicks never show a stale image.
- */
+// Only the latest request may update the state, so fast repeated clicks never show a stale image.
 export function useQrImage() {
   const image = shallowRef<QrImage | null>(null)
   const error = ref<QrError | null>(null)
