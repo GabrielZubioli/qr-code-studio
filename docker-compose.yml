@@ -1,8 +1,11 @@
+# Development environment with hot reload: `docker compose up`.
+# For the production image, see the README (docker build / docker run).
 services:
   qr-code-studio:
     build:
       context: .
       dockerfile: Dockerfile
+      target: dev
     container_name: qr-code-studio
     ports:
       - "3000:3000"

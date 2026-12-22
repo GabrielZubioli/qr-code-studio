@@ -71,3 +71,6 @@ README.md
 # Misc
 .vercel
 .netlify
+
+# Local browser-test artifacts
+.playwright-mcp

@@ -7,7 +7,6 @@
 dist
 .nuxt/
 .node_modules/
-bun.lock 
 
 
 # Node dependencies
@@ -56,3 +55,6 @@ coverage
 *.local
 .vercel
 .netlify
+
+# Local browser-test artifacts
+.playwright-mcp
